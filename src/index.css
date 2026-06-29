@@ -1,0 +1,37 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+    overflow: auto;
+  }
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .piano-white-key {
+    @apply absolute border border-gray-300 rounded-b-lg cursor-pointer transition-colors duration-100;
+    touch-action: manipulation;
+    user-select: none;
+  }
+  .piano-black-key {
+    @apply absolute rounded-b-md cursor-pointer transition-colors duration-100;
+    touch-action: manipulation;
+    user-select: none;
+    z-index: 2;
+  }
+}
+
+/* Portrait warning: hidden by default, shown only in portrait */
+.portrait-warning {
+  display: none;
+}
+@media (orientation: portrait) {
+  .portrait-warning {
+    display: flex !important;
+  }
+}
